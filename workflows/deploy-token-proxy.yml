@@ -1,0 +1,108 @@
+# ─────────────────────────────────────────────────────────────
+# Deploy Azure Function: token-proxy (C# / .NET 8 isolated)
+# ─────────────────────────────────────────────────────────────
+# Triggers on push to main when azure/token-proxy/** changes.
+# Uses OIDC (workload identity federation) — no stored secrets.
+#
+# Required GitHub repo secrets/variables:
+#   Secrets:
+#     AZURE_CLIENT_ID          - Entra app registration client ID
+#     AZURE_TENANT_ID          - Entra tenant ID
+#     AZURE_SUBSCRIPTION_ID    - Azure subscription ID
+#   Variables: (none)
+#
+# One-time setup: see azure/setup/README.md
+# ─────────────────────────────────────────────────────────────
+
+name: Deploy Token Proxy
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'azure/token-proxy/**'
+      - '.github/workflows/deploy-token-proxy.yml'
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+env:
+  AZURE_FUNCTIONAPP_NAME: bootfile-auth
+  AZURE_FUNCTIONAPP_PACKAGE_PATH: azure/token-proxy
+  DOTNET_VERSION: '8.0.x'
+
+jobs:
+  # ── Validate ────────────────────────────────────────────
+  validate:
+    name: Validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Restore & Build
+        working-directory: ${{ env.AZURE_FUNCTIONAPP_PACKAGE_PATH }}
+        run: |
+          dotnet restore
+          dotnet build --configuration Release --no-restore
+
+  # ── Deploy ──────────────────────────────────────────────
+  deploy:
+    name: Deploy to Azure
+    needs: validate
+    runs-on: ubuntu-latest
+    environment: production
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Publish
+        working-directory: ${{ env.AZURE_FUNCTIONAPP_PACKAGE_PATH }}
+        run: dotnet publish --configuration Release --output ./publish
+
+      # OIDC login — no secrets stored, short-lived token per run
+      - name: Azure Login (OIDC)
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Deploy Azure Function
+        uses: Azure/functions-action@v1
+        with:
+          app-name: ${{ env.AZURE_FUNCTIONAPP_NAME }}
+          package: ${{ env.AZURE_FUNCTIONAPP_PACKAGE_PATH }}/publish
+
+      # Smoke test: OPTIONS preflight should return 403 (no Origin header)
+      # Wait for cold-start on Flex Consumption plan before testing
+      - name: Smoke test (preflight)
+        run: |
+          echo "Waiting 30s for cold-start..."
+          sleep 30
+          for i in 1 2 3; do
+            STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
+              -X OPTIONS \
+              "https://${{ env.AZURE_FUNCTIONAPP_NAME }}.azurewebsites.net/api/auth/token")
+            echo "Attempt $i: OPTIONS response: $STATUS"
+            if [ "$STATUS" -eq 403 ]; then
+              echo "✓ Smoke test passed"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::Smoke test failed — expected 403, got $STATUS after 3 attempts"
+          exit 1
+
+      - name: Azure Logout
+        if: always()
+        run: az logout 2>/dev/null || true
