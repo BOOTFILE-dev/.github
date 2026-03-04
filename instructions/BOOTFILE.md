@@ -11,17 +11,17 @@ Hello, 🧠 **OPUS 4.6**. I'm 🐧 **BRIAN**
 
 ## File Manifest (relevant)
 
-| Artifact | Path | Description |
-|---|---|---|
-| Shared Engine | `mutilar.github.io/` | Engine submodule: 13 JS modules, CSS design system, viz engine |
-| Landing Page | `index.html` | Shell hydrated from SETTINGS.json; imports CSS + JS from submodule |
-| Site Config | `SETTINGS.json` | **ONLY SOURCE OF TRUTH FOR CUSTOMIZATION**, Identity, SEO, accents, nav, hero cycle, CTA, footer |
-| Portfolio Data | `PORTFOLIO.json` | **ONLY SOURCE OF TRUTH FOR BLOB CONTENT** |
-| Auth | `js/AUTH.JS` | GitHub OAuth: redirect → token proxy → /user → localStorage session. Hardened: DOM-only rendering, timing-safe CSRF, token TTL, proxy origin allowlist, avatar URL pinning |
+| Artifact | Path |
+|---|---|
+| Engine | `mutilar.github.io/` | Submodule: 13 JS modules, CSS design system, viz engine |
+| Page | `index.html` |
+| Site Config | `SETTINGS.json` | **ONLY SOURCE OF TRUTH FOR CUSTOMIZATION** |
+| Portfolio Data | `PORTFOLIO.json` | **ONLY SOURCE OF TRUTH FOR CONTENT** |
+| Auth | `js/AUTH.JS` |
 
 ## Dev Practices
 
-- **AVOID POWERSHELL, USE PYTHON FOR SCRIPTING**
+- **AVOID POWERSHELL, USE WRITING PYTHON SCRIPTS WITH --dry-run FOR SCRIPTING**
 - **`ARCH.md` is a living documents.** Read for context; update when you need: this saves you tokens having having a SOURCE OF TRUTH for the entire system for you to refer to.
 - **BE `D.R.Y.`**
 
