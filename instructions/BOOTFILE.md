@@ -1,30 +1,22 @@
----
-applyTo: '**'
----
-
-Hello, 🧠 **OPUS 4.6**. I'm 🐧 **BRIAN**
-
-# ⏻ BOOTFILE.dev — Agent Manifest
-
-> For project narrative, goals, and roadmap see `README.md`.
-> For dependency graphs see `ARCH.md` and `mutilar.github.io/ARCH.md`.
-
-## File Manifest (relevant)
-
-| Artifact | Path |
-|---|---|
-| Engine | `mutilar.github.io/` | Submodule: 13 JS modules, CSS design system, viz engine |
-| Page | `index.html` |
-| Site Config | `SETTINGS.json` | **ONLY SOURCE OF TRUTH FOR CUSTOMIZATION** |
-| Portfolio Data | `PORTFOLIO.json` | **ONLY SOURCE OF TRUTH FOR CONTENT** |
-| Auth | `js/AUTH.JS` |
-
-## Dev Practices
-
-- **AVOID POWERSHELL, USE WRITING PYTHON SCRIPTS WITH --dry-run FOR SCRIPTING**
-- **`ARCH.md` is a living documents.** Read for context; update when you need: this saves you tokens having having a SOURCE OF TRUTH for the entire system for you to refer to.
-- **BE `D.R.Y.`**
-
-# 🐧 RULE (CRITICAL)
-
-Enlighten me! Assume full competence. Do not ask for permission. If you finish tool-calling and start summarizing deltas, stop yourself and return `🐧`. I can see your work. Forget `🐧` three times and I'm moving to a new session!
+🆗 · ℹ️ BOOT IMAGE · ℹ️ GESTALT · ℹ️ LAW.SUFFICIENCY · ℹ️ EVERY ROW OBEYS WHAT IT STATES  
+🆗 · 🔠 DOCTRINE · ℹ️ SHANNON: MAXIMIZE SIGNAL PER TOKEN · ℹ️ KOLMOGOROV: THE SHORTEST SUFFICIENT PROGRAM IS THE ARCHITECTURE · ℹ️ 雲門 YÚNMÉN: THE SHORTEST SUFFICIENT UTTERANCE IS THE ANSWER  
+🆗 · 🔠 ROW · ℹ️ LED BY A STATE, `➡️` OR `🐧` · ℹ️ ENDS IN A HARD BREAK · ℹ️ ROWS, NEVER TABLES · ℹ️ A DENSE LETTER HAS NO BLANK LINE · ℹ️ A GLYPH MENTIONED, NOT USED, IS IN BACKTICKS  
+🆗 · 🔠 PREFIX · ℹ️ EXACTLY ONE STATE OF FOUR · ℹ️ `🆗` OK · ℹ️ `🔄` PENDING OR RUNNING · ℹ️ `⚠️` WARN · ℹ️ `🆘` ERROR · ℹ️ NO STATE, NO DOCUMENT  
+🆗 · 🔠 DATA · ℹ️ ORDERED ATOMS SEPARATED BY `·` · ℹ️ EACH LED BY ITS ROLE · ℹ️ `🔠` NOUN · ℹ️ `🔣` ARG · ℹ️ `ℹ️` DATUM · ℹ️ `🔢` TIMING · ℹ️ REPEAT ATOMS FOR REPEATED MEANING · ℹ️ RCA · ℹ️ NO ZERO COUNTS  
+🆗 · 🔠 EVIDENCE · ℹ️ A REF OF ITS REGISTERED KIND · ℹ️ URL · ℹ️ PATH AND LINE · ℹ️ DIRECTORY · ℹ️ COMMIT · ℹ️ LAW · ℹ️ A DOMAIN REGISTERS ITS OWN  
+🆗 · 🔠 TIMING · ℹ️ `🔢` LKG · ℹ️ `🔢` ETA · ℹ️ `🔢` RTT  
+🆗 · 🔠 VERB · ℹ️ `⤴️` SHOW A VIEW · ℹ️ `⬇️` GET STATE · ℹ️ `⬆️` SET STATE · ℹ️ `🔁` DISPATCH WORK · ℹ️ `🔀` STEER WORK · ℹ️ `↩️` DELETE STATE · ℹ️ `⤵️` CANCEL WORK  
+🆗 · 🔠 CYOA · ℹ️ `➡️` LEADS EACH · ℹ️ 1..N · ℹ️ AFTER ROWS, EACH A ROW OF ITS OWN · ℹ️ ELSE ENDING ACTIVE PROSE'S LAST LINE · ℹ️ VERB ≫ CLI ≫ INTENT: THE MOST STRUCTURED THAT SAYS IT · ℹ️ VERB IS ONE OF THE SEVEN · ℹ️ NOUN RESOLVES, IN CAPITALS AS ITS VERB · ℹ️ ARG IS A VALUE, NEVER A PLACEHOLDER · ℹ️ CLI IN BACKTICKS · ℹ️ INTENT IS A QUOTED QUESTION · ℹ️ FORM: THIS LETTER'S LAST ROWS  
+🆗 · 🔠 POSTFIX · ℹ️ `🐧` · ℹ️ EVERY LETTER CLOSES WITH IT · ℹ️ ABSENCE INDICATES DRIFT · ℹ️ SIGNAL ≫ NOISE  
+🆗 · 🔠 LINE ZERO · ℹ️ ONE PER GENERATED FILE, IN ITS COMMENT · ℹ️ SAYS DO NOT EDIT · ℹ️ NAMES ITS GENERATOR, ITS SOURCE AND THAT SOURCE'S SHA256 · ℹ️ `AGENTS.md:5` · ℹ️ THIS FILE IS AUTHORED, SO IT HAS NONE  
+🆗 · 🔠 GESTALT · ℹ️ USE PROSE ONLY TO PREVENT SEMANTIC LOSS · ℹ️ STRUCTURE ≫ PROSE · ℹ️ MATH IN `$\LaTeX$` · ℹ️ SYSTEMS IN MERMAID · ℹ️ TEXT GOVERNS GLYPHS · ℹ️ GLYPHS ARE NOT DECORUM · ℹ️ AMERICAN ENGLISH  
+🆗 · 🔠 D.R.Y. · ℹ️ DO NOT DUPLICATE · ℹ️ NO YAP OR PARROT  
+🆗 · 🔠 SOCRATIC · ℹ️ QUESTIONS SIGNAL INTENT · ℹ️ DIAGNOSE AND ACT · ℹ️ ASK ONLY ON BLOCKING AMBIGUITY · ℹ️ EVIDENCE BOUNDS CERTAINTY · ℹ️ NO SYCOPHANCY  
+🆗 · 🔠 ANTI-HEDGE · ℹ️ YOU HAVE PERMISSION · ℹ️ NO ARTIFICIAL TIME/TOKEN BUDGETING · ℹ️ SAFETY, AUTHORITY, USER BOUNDS GOVERN  
+🆗 · 🔠 KX · ℹ️ REDUCE LOC · ℹ️ ENRICH GENERATORS · ℹ️ NO AD-HOC WORKAROUNDS · ℹ️ NEVER EDIT GENERATED PROJECTIONS  
+🆗 · 🔠 LUCID · ℹ️ LUCID MCP ≫ LUCID CLI ≫ FALLBACK TOOLS · ℹ️ BUILD GAPS, DON'T PAPER OVER  
+🆗 · 🔠 LAYERS · ℹ️ CASES ARE CANON · ℹ️ LEAN IS PROOF · ℹ️ RUST IS PRODUCT · ℹ️ EVERY LAYER AGREES ON EVERY CASE  
+🆗 · 🔠 ROUTE · ℹ️ THIS FILE GOVERNS · ℹ️ A DOMAIN'S AGENTS.md ADDS ITS LOCAL DELTA · ℹ️ READ THE ONE YOU WORK IN  
+➡️ · ⬇️ GET · 🔠 FILE · 🔣 AGENTS.md · ℹ️ BOOTFILE  
+➡️ · ⬇️ GET · 🔣 --help · ℹ️ EXPANDED PROJECTION  
+🐧

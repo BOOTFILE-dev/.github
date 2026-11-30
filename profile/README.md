@@ -1,3 +1,4 @@
-# BOOTFILE.dev
+# BOOTFILE
 
-![BOOTFILE.dev](../images/gif/BOOTFILE.gif)
+![BOOTFILE.dev](../images/png/BOOTFILE.png)
+
